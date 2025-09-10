@@ -241,3 +241,252 @@ document.write("<b>Result: " + result + " <br /> </b>");
 // document.write("<b>Result: </b>" + result);
 
 
+
+
+// Q:13
+// Take user input
+var username = prompt("Enter your username:");
+
+// flag for invalid characters
+var invalidChars = [33, 44, 46, 64];
+//  ASCII Codes of ! , . @
+
+// Loop through username charcaters
+
+for(var i = 0; i < username.length; i++){
+  if (invalidChars.includes(username.charCodeAt(i))){
+     alert("Please enter a valid username without special characters [@ . , !]");
+        username = prompt("Enter a valid username:"); // ask again
+        break; // stop checking once invalid char is found
+  }
+}
+
+document.write("<b>Final Username:</b> " + username + "<br>");
+
+
+
+
+Q:14
+
+// Array of items
+var items = ["cake", "apple pie", "cookie", "chips", "patties"];
+
+// Take user input and convert to lowercase
+var userInput = prompt("Welcome! What do you want to order?").toLowerCase();
+
+// Flag to check if item is found
+var found = false;
+
+// Loop through the array
+for (var i = 0; i < items.length; i++) {
+    if (items[i].toLowerCase() === userInput) {
+        found = true;
+        break; // stop loop if item found
+    }
+}
+
+// Show result
+if (found) {
+    alert(userInput + " is available in our bakery.");
+} else {
+    alert("We are sorry! " + userInput + " is not available in our bakery.");
+}
+
+
+
+// Q:15
+var password = prompt("Enter your password:");
+
+// Check length
+if (password.length < 6) {
+    alert("Password must be at least 6 characters long.");
+} 
+// Check first character
+else if (password[0] >= '0' && password[0] <= '9') {
+    alert("Password should not start with a number.");
+} 
+// Check if contains at least one letter and one number
+else if (!(/[a-zA-Z]/.test(password) && /[0-9]/.test(password))) {
+    alert("Password must contain both letters and numbers.");
+} 
+else {
+    alert("Password accepted!");
+}
+
+
+
+// Q:16
+// Original string
+var university = "University of Karachi";
+
+// Convert string to array using split('') to split each character
+var arr = university.split('');
+
+// / Display each element
+document.write("<b>Array elements:</b><br>");
+for (var i = 0; i < arr.length; i++){
+  document.write(arr[i] + "<br>")
+}
+
+
+// Q:17
+// Ask user for input
+var userInput = prompt("Enter any text:");
+
+// // Get the last character
+// var lastChar = userInput[userInput.length - 1];
+
+// or
+// Get the last character using charAt()
+var lastChar = userInput.charAt(userInput.length - 1);
+
+// Display the result
+document.write("<b>Last character:</b> " + lastChar);
+
+
+
+// Q:18
+// Original string
+var str = "The quick brown fox jumps over the lazy dog";
+
+// Convert to lowercase to make search case-insensitive
+var lowerStr = str.toLowerCase();
+
+// Split string into words
+var words = lowerStr.split(" ");
+
+// Initialize counter
+var count = 0;
+
+// Loop through words and count occurrences of "the"
+for (var i = 0; i < words.length; i++){
+  if(words[i] === "the"){
+    count++
+  }
+}
+
+
+// Display result
+document.write("<b>Text:</b> " + str + "<br>");
+document.write("<b>Number of occurrences of 'the':</b> " + count + "<br \>");
+
+
+
+
+
+
+
+
+
+// MATH METHODS
+// Assignment # 26-30
+// Q:1
+// Take user input and convert it to a number using unary plus (+)
+var positiveNum = +prompt("Enter a positive number:");
+
+// Display the original number
+document.write("<b>Number:</b> " + positiveNum + "<br>");
+
+// Display the rounded value using Math.round()
+document.write("<b>Round off value:</b> " + Math.round(positiveNum) + "<br>");
+
+// Display the floor value using Math.floor() (rounds down)
+document.write("<b>Floor value:</b> " + Math.floor(positiveNum) + "<br>");
+
+// Display the ceil value using Math.ceil() (rounds up)
+document.write("<b>Ceil value:</b> " + Math.ceil(positiveNum) + "<br>");
+
+
+
+// Q:2
+// Take user input and convert it to a number using unary plus (+)
+var negativeNum = +prompt("Enter a Negative number:");
+
+// Display the original number
+document.write("<b>Number:</b> " + negativeNum + "<br>");
+
+// Display the rounded value using Math.round()
+document.write("<b>Round off value:</b> " + Math.round(negativeNum) + "<br>");
+
+// Display the floor value using Math.floor() (rounds down)
+document.write("<b>Floor value:</b> " + Math.floor(negativeNum) + "<br>");
+
+// Display the ceil value using Math.ceil() (rounds up)
+document.write("<b>Ceil value:</b> " + Math.ceil(negativeNum) + "<br>");
+
+
+
+// Q:3
+// Take user input and convert it to a number
+var absNum = +prompt("Enter a number to see its absolute value:");
+
+// Display the absolute value using Math.abs()
+document.write("The absolute value of " + absNum + " is " + Math.abs(absNum) + "<br />");
+
+
+
+// Q:4
+// Simulate dice roll
+// Math.random() generates a number between 0 (inclusive) and 1 (exclusive)
+// Multiply by 6 and use Math.floor() to get integer between 0-5, then add 1 to get 1-6
+var diceValue = Math.floor(Math.random() * 6) + 1;
+
+// Display the dice value in the browser
+document.write("<b>Random Dice value:</b> " + diceValue);
+
+
+// Q:5
+// Simulate coin toss
+// Math.random() generates a number between 0 (inclusive) and 1 (exclusive)
+// Multiply by 2 and use Math.floor() to get 0 or 1
+var coin = Math.floor(Math.random() * 2) + 1;
+
+// Determine result based on random value
+// var result = coin === 2 ? "Heads" : "Tails";
+
+var result;
+if (coin === 1){
+  result = "Tails"
+} else{
+  result = "Heads"
+}
+
+// Display the result in the browser
+document.write("<b>"+ coin + "</b> <br />" + "<b>Coin toss result:</b> " + result + "<br \>");
+
+
+
+// Q:6
+// Generate a random number between 0 (inclusive) and 1 (exclusive)
+// Multiply by 100 to scale it to 0-100, then round to nearest integer
+// Add 1 to shift range from 0-100 to 1-101 (so effectively 1-100)
+var randomNumbers = Math.round(Math.random() * 100) + 1;
+
+// Display the random number in the browser
+document.write("<b>Random number between 1 and 100:</b> " + randomNumbers + "<br>");
+
+
+// Q:7
+// Ask user about their weight
+var userWeight = prompt("Enter your weight:");
+
+// Parse the numeric part using parseFloat()
+var weight = parseFloat(userWeight);
+
+// Display the weight in the browser
+document.write("Your weight is: <b>" + weight + " kilograms</b>");
+
+
+// Q:8
+// Generate a random secret number between 1 and 10
+var secretNumber = Math.floor(Math.random() * 10) + 1;
+
+// Ask user to guess the number
+var userGuess = +prompt("Guess the secret number (between 1 and 10):");
+
+// Check if user guessed correctly
+if (userGuess === secretNumber) {
+    alert("Congratulations! You guessed the secret number.");
+} else {
+    alert("Sorry! The secret number was " + secretNumber + ". Try again!");
+}
